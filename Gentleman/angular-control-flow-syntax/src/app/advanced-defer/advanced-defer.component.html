@@ -1,0 +1,85 @@
+<h3>when</h3>
+
+@defer (when dataReady) {
+  <p>Los datos han sido cargados</p>
+} @placeholder {
+  <p>Mientras los datos no estan</p>
+}
+
+<h3>idle</h3>
+
+@defer (on idle) {
+  <p>large component loaded after everything is loaded and the browser is idle</p>
+} @placeholder {
+  <p>Mientras los datos no estan</p>
+}
+
+<h3>triggerElement</h3>
+<div #triggerElement>Hello</div>
+
+@defer (on viewport(triggerElement)) {
+  <p>Me cargue porque triggerElement ha aparecido en la vista</p>
+} @placeholder {
+  <p>Mientras los datos no estan</p>
+}
+
+
+<h3>interaction</h3>
+
+@defer (on interaction) {
+  <p>Me cargue porque interactuaron conmigo</p>
+} @placeholder {
+  <p>Mientras los datos no estan</p>
+}
+
+<h3>interactionelement</h3>
+<div #interactionElement>Hello</div>
+
+@defer (on interaction(interactionElement)) {
+  <p>Me cargue porque se ha interactuado con interactionElement</p>
+} @placeholder {
+  <p>Mientras los datos no estan</p>
+}
+
+<h3>hover</h3>
+
+@defer (on hover) {
+  <p>Me cargue porque me hicieron hover</p>
+} @placeholder {
+  <p>Pasame la mano 🤚</p>
+}
+
+<h3>specific hover</h3>
+<div #hoverElement>Pasame la mano 🤚</div>
+
+@defer (on hover(hoverElement)) {
+  <p>Me cargue porque le hicieron hover</p>
+} @placeholder {
+  <p>Pasale la mano 🤚</p>
+}
+
+<h3>timer</h3>
+
+@defer (on timer(500)) {
+  <p>Me cargue porque se cumplio el timer</p>
+} @placeholder {
+  <p>Esperando el timer</p>
+}
+
+<h3>prefetch</h3>
+
+<!-- Buscar datos lo antes posible (ppermite cargar los recursos asociados y que se muestre de forma diferida pero asocia el trigger) -->
+@defer (on interaction; prefetch on idle) {
+  <p>Me cargue porque interactuaron conmigo o el browser ya esta idle</p>
+} @placeholder {
+  <p>Interactua conmigo</p>
+}
+
+<!-- Cuando existe un scroll infinito -->
+<h3>Viewport</h3>
+
+@defer (on viewport) {
+  <p>large component loaded after it appared inside the viewport</p>
+} @placeholder {
+  <p>Mientras los datos no estan</p>
+}

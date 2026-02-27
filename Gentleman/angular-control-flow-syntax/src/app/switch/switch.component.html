@@ -1,0 +1,19 @@
+<!-- Forma de anterior como se declaraba el switch -->
+<!-- <div [ngSwitch]="selectedValue">
+  <p *ngSwitchCase="'option 1'">Option 1</p>
+  <p *ngSwitchCase="'option 2'">Option 2</p>
+  <p *ngSwitchDefault>Default</p>
+</div> -->
+
+<!-- Forma de ahora -->
+@switch (selectedValue) {
+  @case ('option 1') {
+    <p>Option 1</p>
+  }
+  @case ('option 2') {
+    <p>Option 2</p>
+  }
+  @default {
+    <p>Default</p>
+  }
+}

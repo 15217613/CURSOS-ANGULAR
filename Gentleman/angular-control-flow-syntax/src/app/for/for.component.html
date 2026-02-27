@@ -1,0 +1,13 @@
+<!-- Control flow de antes -->
+<ul>
+  <li *ngFor="let name of names; trackby">{{name}}</li>
+</ul>
+
+<!-- Control flow de ahora -->
+<ul>
+  @for (name of names; track name) {
+    <li>{{name}}</li>
+  } @empty {
+    <li>No name</li>
+  }
+</ul>
